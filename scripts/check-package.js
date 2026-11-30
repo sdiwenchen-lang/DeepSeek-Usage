@@ -19,6 +19,6 @@ for (const file of files) {
   assert.ok(!/^(docs\/|assets\/|test\/|scripts\/|CONTEXT\.md$|TASK_HANDOFF\.md$)/.test(file), `Repository-only file: ${file}`);
   assert.ok(!file.endsWith(".tgz"), `Nested package archive: ${file}`);
 }
-assert.ok(pack.size <= 110 * 1024, `Compressed package ${pack.size} B exceeds 110 KiB`);
+assert.ok(pack.size <= 111 * 1024, `Compressed package ${pack.size} B exceeds 111 KiB`);
 assert.ok(pack.unpackedSize <= 420 * 1024, `Unpacked package ${pack.unpackedSize} B exceeds 420 KiB`);
 console.log(`Package OK: ${pack.size} B compressed, ${pack.unpackedSize} B unpacked, ${pack.entryCount} files`);

@@ -37,11 +37,16 @@
     "bundle:check": "node -e \"const fs=require('fs');const s=fs.statSync('src/client.js').size;if(s>131072){console.error('bundle too large: '+s+'B > 131072B');process.exit(1)}console.log('bundle OK: '+s+'B');\""
   },
   "keywords": [
+    "deepseek",
+    "deepseek-api",
+    "deepseek-balance",
+    "deepseek-usage",
+    "token-usage",
+    "llm-cost-tracking",
+    "usage-dashboard",
+    "budget",
+    "circuit-breaker",
     "dsh-plugin",
-    "deepseek-harness",
-    "official-usage",
-    "billing",
-    "dsh-bundle",
     "cordis-plugin"
   ],
   "dsh": {
