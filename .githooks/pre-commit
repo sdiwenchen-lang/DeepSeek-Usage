@@ -12,6 +12,22 @@ FILES=$(git diff --cached --name-only --diff-filter=ACM \
 
 [ -z "$FILES" ] && exit 0
 
+# AI 助手本地记忆目录：只属于本机，禁止进入仓库
+MEM=$(git diff --cached --name-only --diff-filter=ACM | grep -E '(^|/)\.workbuddy/' || true)
+if [ -n "$MEM" ]; then
+  cat <<'EOF'
+
+提交已阻断：暂存区包含 .workbuddy/（AI 助手的本地记忆，不属于项目产物）。
+
+修复：
+  git restore --staged .workbuddy
+  # 若曾被跟踪过：git rm -r --cached .workbuddy
+
+EOF
+  printf '%s\n' "$MEM"
+  exit 1
+fi
+
 # 用法: check "描述" "ereg模式" [i]   —— 第三参数 i 表示忽略大小写
 check() {
   desc="$1"

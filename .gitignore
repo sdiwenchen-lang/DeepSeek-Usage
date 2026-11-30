@@ -10,6 +10,10 @@ config.local.*
 secrets.*
 credentials.*
 
+# ===== AI 助手本地记忆（只属于本机，绝不提交）=====
+.workbuddy/
+*.workbuddy/
+
 # ===== Python =====
 __pycache__/
 *.py[cod]
