@@ -254,7 +254,7 @@ DeepSeek-Usage/
 
 ```bash
 npm test               # 离线 mock API、计价、本地聚合与客户端回归
-npm run pack:check     # 实际 npm 清单与体积：压缩 ≤110KiB，解包 ≤420KiB
+npm run pack:check     # 实际 npm 清单与体积：压缩 ≤111KiB，解包 ≤420KiB
 npm run bundle:check   # 客户端 bundle 体积上限 124KiB（126976B）
 ```
 
